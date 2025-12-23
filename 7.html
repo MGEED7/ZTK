@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج تقديم إداري</title>
+    <style>
+        :root {
+            --primary-color: #5865f2;
+            --bg-color: #36393f;
+            --card-bg: #2f3136;
+            --text-color: #dcddde;
+            --input-bg: #202225;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-color); color: var(--text-color); display: flex; justify-content: center; padding: 40px 20px; margin: 0; }
+        .form-container { background: var(--card-bg); padding: 30px; border-radius: 12px; width: 100%; max-width: 700px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border-top: 5px solid var(--primary-color); }
+        h2 { text-align: center; color: white; margin-bottom: 30px; }
+        .question-box { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 10px; font-weight: 600; color: #ffffff; }
+        input, textarea { width: 100%; padding: 12px; border-radius: 5px; border: 1px solid #202225; background: var(--input-bg); color: white; box-sizing: border-box; font-size: 15px; transition: border 0.3s; }
+        input:focus, textarea:focus { border-color: var(--primary-color); outline: none; }
+        button { width: 100%; padding: 15px; margin-top: 20px; border: none; border-radius: 5px; background: var(--primary-color); color: white; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #4752c4; transform: translateY(-2px); }
+        .footer-note { text-align: center; font-size: 12px; margin-top: 20px; color: #72767d; }
+        
+        /* تصميم رسالة النجاح */
+        #successMessage {
+            display: none;
+            text-align: center;
+            background: #43b581;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            line-height: 1.6;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>📋 تقديم على الإدارة</h2>
+    
+    <form id="applyForm">
+        <div class="question-box">
+            <label>١: عرفنا عن نفسك (الاسم، العمر، ومن وين)؟</label>
+            <input type="text" id="q1" required>
+        </div>
+
+        <div class="question-box">
+            <label>٢: كم ساعة تقدر تتواجد في اليوم؟</label>
+            <input type="text" id="q2" required>
+        </div>
+
+        <div class="question-box">
+            <label>٣: لو عضو سب سب من السب القوي، وش أول قرار راح تسويه؟</label>
+            <textarea id="q3" rows="3" required></textarea>
+        </div>
+
+        <div class="question-box">
+            <label>٤: متى تستخدم التحذير ومتى ترفع المشكلة لإداري أعلى؟</label>
+            <textarea id="q4" rows="3" required></textarea>
+        </div>
+
+        <div class="question-box">
+            <label>٥: لو شفت مشكلة أكبر من صلاحياتك، وش تسوي؟</label>
+            <textarea id="q5" rows="3" required></textarea>
+        </div>
+
+        <div class="question-box">
+            <label>٦: شفت إداري أعلى منك عمل شي خطأ وهددك بالفصل، هل تتكلم؟ وكيف؟</label>
+            <textarea id="q6" rows="3" required></textarea>
+        </div>
+
+        <div class="question-box">
+            <label>٧: لو إداري أعلى منك أمرك تسوي شي غلط مقابل عدم فصلك، هل تنفذ؟</label>
+            <textarea id="q7" rows="3" required></textarea>
+        </div>
+
+        <div class="question-box">
+            <label>٨: عضو يقول لك: "انت مو إداري حقيقي"، كيف ترد؟</label>
+            <textarea id="q8" rows="3" required></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn">إرسال التقديم</button>
+    </form>
+
+    <div id="successMessage">
+        تم ارسال تقديمك سيتم تقييم اجوبتك سنحدد عدم قبولك ام لا سنتواصل معك عبر التكت الذي فتحته!
+    </div>
+</div>
+
+<script>
+    const webhookURL = "https://discord.com/api/webhooks/1453035166644699239/2B76-3KzMAa0pDnGvD7f9Izbtq7z6sq5QiMe3HGcNGBNZRYoHvgX1eZdwADObm6redVJ";
+
+    document.getElementById('applyForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const btn = document.getElementById('submitBtn');
+        const form = document.getElementById('applyForm');
+        const successBox = document.getElementById('successMessage');
+
+        btn.innerText = "جاري الإرسال...";
+        btn.disabled = true;
+
+        const data = {
+            embeds: [{
+                title: "📩 تقديم إداري جديد",
+                color: 5814783,
+                fields: [
+                    { name: "1️⃣ التعريف الشخصي:", value: document.getElementById('q1').value },
+                    { name: "2️⃣ وقت التواجد:", value: document.getElementById('q2').value },
+                    { name: "3️⃣ التعامل مع السب القوي:", value: document.getElementById('q3').value },
+                    { name: "4️⃣ استخدام التحذير والرفع:", value: document.getElementById('q4').value },
+                    { name: "5️⃣ مشكلة أكبر من الصلاحيات:", value: document.getElementById('q5').value },
+                    { name: "6️⃣ تهديد إداري أعلى (خطأ):", value: document.getElementById('q6').value },
+                    { name: "7️⃣ أمر بفعل غلط:", value: document.getElementById('q7').value },
+                    { name: "8️⃣ الرد على التقليل:", value: document.getElementById('q8').value }
+                ],
+                footer: { text: "نظام التقديمات التلقائي" },
+                timestamp: new Date()
+            }]
+        };
+
+        fetch(webhookURL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        }).then(() => {
+            // إخفاء النموذج وإظهار رسالة النجاح
+            form.style.display = 'none';
+            successBox.style.display = 'block';
+        }).catch(() => {
+            alert('حدث خطأ أثناء الإرسال. حاول مرة أخرى.');
+            btn.innerText = "إرسال التقديم";
+            btn.disabled = false;
+        });
+    });
+</script>
+
+</body>
+</html>
